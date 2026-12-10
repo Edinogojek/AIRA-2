@@ -20,9 +20,10 @@ private:
         if (!new_data) {
             throw std::bad_alloc();
         }
-
+        
+        int i = 0
         try {
-            for (int i = 0; i < size_; ++i) {
+            for (; i < size_; ++i) {
                 new (new_data + i) T(std::move_if_noexcept(data_[i]));
             }
         }
